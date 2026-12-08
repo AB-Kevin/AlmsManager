@@ -89,8 +89,11 @@ Sign in to [Power Automate](https://make.powerautomate.com) with an account that
 
    Dates are `YYYY-MM-DD`, so comparing them as text compares them as dates. That's why the expression works.
 
-7. **Condition**: `length(body('Due'))` is greater than `0`.
+7. **Condition**: `length(body('Due'))` is greater than `0`. Enter `length(body('Due'))` with the **fx** expression editor, exactly as shown, with no quotes around it, and leave nothing else in that box, not even a space. Quotes, or anything beside the expression, turn it into text, and the run fails with "The template language function 'greater' expects two parameter of matching types." To check, open the Condition's **Code view**. Under `"greater"`, the first value should read `"@length(body('Due'))"`, starting with `@`. If it reads `"'length(body('Due'))'"` or contains `@{`, delete it and enter it again.
    - **If yes:**
+
+     Type the table's values and the subject with the **fx** expression editor rather than choosing fields from the dynamic content list. `sendTo` is the only field to choose from the list. If Power Automate wraps an action in a **For each** loop, a field was chosen from a list; the flow would then send an email for every task. Undo it, or drag the actions out of the loop and delete the loop.
+
      1. **Create HTML table.** For **From**, choose `body('Due')`. Set **Columns** to **Custom**, with these four columns:
 
         | Header | Value |
