@@ -15,7 +15,7 @@
     "dist": "electron-builder --win --publish never"
   },
   "dependencies": {
-    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/poppins": "^5.3.1",
     "ab-common": "git+https://github.com/AB-Kevin/ab-common.git#v1.2.0"
   },
   "devDependencies": {
